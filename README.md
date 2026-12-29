@@ -44,14 +44,3 @@ gemlik-zeytin/
 ```
 
 ---
-
-## 🚀 Kurulum (Yerel Bilgisayarda Çalıştırma)
-
-1. Bu depoyu bilgisayarınıza indirin veya klonlayın:
-   ```bash
-   git clone https://github.com
-   ```
-2. Klasörü **XAMPP** kurulum dizininizdeki `htdocs` klasörünün içine taşıyın (`C:\xampp\htdocs\zeytin`).
-3. XAMPP Control Panel üzerinden **Apache** sunucusunu başlatın.
-4. Tarayıcınızdan `http://localhost/zeytin` adresine giderek projeyi görüntüleyin.
-
