@@ -115,6 +115,69 @@ $sepetAdet = isset($_SESSION["sepet"]) ? count($_SESSION["sepet"]) : 0;
                 </a>
             </div>
         </article>
+        <article class="detail-card">
+            <img src="images/cizik.jpg" alt="Çizik Yeşil Zeytin">
+            <div class="detail-info">
+                <h2>Çizik Yeşil Zeytin</h2>
+                <p>
+                    Geleneksel yöntemlerle çizilerek tatlandırılan,
+                    diri yapısı ve doğal aromasıyla kahvaltıların
+                    vazgeçilmez yeşil zeytini.
+                </p>
+                <strong>275 TL / kg</strong>
+                <a href="siparis.php?urun=cizik#satis" class="btn-primary">
+                    Sipariş Oluştur
+                </a>
+            </div>
+        </article>
+
+        <article class="detail-card">
+            <img src="images/biber.jpg" alt="Biberli Yeşil Zeytin">
+            <div class="detail-info">
+                <h2>Biberli Yeşil Zeytin</h2>
+                <p>
+                    Çekirdeği özenle çıkarılıp içine taze kırmızı kapya
+                    biber doldurulan, özel sunumlar ve kahvaltılar için
+                    hazırlanan gurme lezzet.
+                </p>
+                <strong>290 TL / kg</strong>
+                <a href="siparis.php?urun=biberli#satis" class="btn-primary">
+                    Sipariş Oluştur
+                </a>
+            </div>
+        </article>
+
+        <article class="detail-card">
+            <img src="images/ezme.jpg" alt="Doğal Siyah Zeytin Ezmesi">
+            <div class="detail-info">
+                <h2>Doğal Siyah Zeytin Ezmesi</h2>
+                <p>
+                    Gemlik siyah zeytinlerinin çekirdeklerinden ayrılıp
+                    natürel sızma zeytinyağı ile harmanlanmasıyla elde edilen
+                    katkısız kahvaltılık ezme.
+                </p>
+                <strong>140 TL / kavanoz</strong>
+                <a href="siparis.php?urun=ezme#satis" class="btn-primary">
+                    Sipariş Oluştur
+                </a>
+            </div>
+        </article>
+
+        <article class="detail-card">
+            <img src="images/sabun.jpg" alt="El Yapımı Zeytinyağı Sabunu">
+            <div class="detail-info">
+                <h2>El Yapımı Zeytinyağı Sabunu</h2>
+                <p>
+                    %100 doğal zeytinyağından geleneksel soğuk proses
+                    yöntemiyle üretilen, cilt ve saç bakımına uygun
+                    kimyasal içermeyen doğal sabun.
+                </p>
+                <strong>95 TL / adet</strong>
+                <a href="siparis.php?urun=sabun#satis" class="btn-primary">
+                    Sipariş Oluştur
+                </a>
+            </div>
+        </article>
 
     </div>
 

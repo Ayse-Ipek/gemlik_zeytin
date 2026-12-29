@@ -129,6 +129,45 @@ $sepetAdet = isset($_SESSION["sepet"]) ? count($_SESSION["sepet"]) : 0;
     </div>
 
 </div>
+<div class="product-card">
+    <img src="images/cizik.jpg" alt="Çizik Yeşil Zeytin" class="product-image">
+    <div class="product-info">
+        <h2>Çizik Yeşil Zeytin</h2>
+        <p>1 Kilo Doğal Salamura</p>
+        <p class="product-card__price">275 TL</p>
+        <a href="siparis.php?urun=cizik#satis" class="btn-primary">Sipariş Oluştur</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <img src="images/biber.jpg" alt="Biberli Yeşil Zeytin" class="product-image">
+    <div class="product-info">
+        <h2>Biberli Yeşil Zeytin</h2>
+        <p>1 Kilo Kapya Biber Dolgulu</p>
+        <p class="product-card__price">290 TL</p>
+        <a href="siparis.php?urun=biberli#satis" class="btn-primary">Sipariş Oluştur</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <img src="images/ezme.jpg" alt="Doğal Siyah Zeytin Ezmesi" class="product-image">
+    <div class="product-info">
+        <h2>Doğal Siyah Zeytin Ezmesi</h2>
+        <p>350 gr Cam Kavanoz</p>
+        <p class="product-card__price">140 TL</p>
+        <a href="siparis.php?urun=ezme#satis" class="btn-primary">Sipariş Oluştur</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <img src="images/sabun.jpg" alt="El Yapımı Zeytinyağı Sabunu" class="product-image">
+    <div class="product-info">
+        <h2>El Yapımı Zeytinyağı Sabunu</h2>
+        <p>1 Adet Saf Zeytinyağlı Sabun</p>
+        <p class="product-card__price">95 TL</p>
+        <a href="siparis.php?urun=sabun#satis" class="btn-primary">Sipariş Oluştur</a>
+    </div>
+</div>
 
 </div>
 <footer class="footer">

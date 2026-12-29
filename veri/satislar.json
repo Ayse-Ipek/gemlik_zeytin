@@ -1,0 +1,28 @@
+[
+    {
+        "musteri": "ayşe",
+        "urun": "Natürel Sızma Zeytinyağı",
+        "miktar": 13,
+        "indirim": 5,
+        "toplam": 5557.5,
+        "tarih": "2026-12-29",
+        "durum": "Hazırlanıyor"
+    },
+    {
+        "musteri": "Mustafa",
+        "urun": "Gemlik Siyah Zeytin",
+        "miktar": 20,
+        "indirim": 5,
+        "toplam": 6080,
+        "tarih": "2026-12-29"
+    },
+    {
+        "musteri": "ayşe",
+        "urun": "Gemlik Siyah Zeytin",
+        "miktar": 32,
+        "indirim": 5,
+        "toplam": 9728,
+        "tarih": "2026-12-29",
+        "durum": "Sipariş Alındı"
+    }
+]

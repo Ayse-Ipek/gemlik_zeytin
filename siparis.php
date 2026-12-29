@@ -9,10 +9,14 @@ $urunBilgileri = [
     "siyah" => ["ad" => "Gemlik Siyah Zeytin", "fiyat" => 320, "birim" => "kg"],
     "yesil" => ["ad" => "Kırma Yeşil Zeytin", "fiyat" => 260, "birim" => "kg"],
     "yag"   => ["ad" => "Natürel Sızma Zeytinyağı", "fiyat" => 450, "birim" => "L"],
-    "soguk" => ["ad" => "Soğuk Sıkım Zeytinyağı", "fiyat" => 460, "birim" => "L"]
+    "soguk" => ["ad" => "Soğuk Sıkım Zeytinyağı", "fiyat" => 460, "birim" => "L"],
+    "cizik"   => ["ad" => "Çizik Yeşil Zeytin", "fiyat" => 275, "birim" => "kg"],
+    "biberli" => ["ad" => "Biberli Yeşil Zeytin", "fiyat" => 290, "birim" => "kg"],
+    "ezme"    => ["ad" => "Doğal Siyah Zeytin Ezmesi", "fiyat" => 140, "birim" => "kavanoz"],
+    "sabun"   => ["ad" => "El Yapımı Zeytinyağı Sabunu", "fiyat" => 95, "birim" => "adet"]
 ];
 
-$dosya = "C:/xampp/zeytin_veri/satislar.json";
+$dosya = "veri/satislar.json";
 $sonuc = "";
 $hata = "";
 
@@ -98,7 +102,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     "miktar"  => $miktar,
                     "indirim" => $indirim,
                     "toplam"  => $odenecek,
-                    "tarih"   => date("Y-m-d")
+                    "tarih"   => date("Y-m-d"),
+                    "durum"   => "Sipariş Alındı"
                 ];
 
                 $ozetSatirlari[] = "• " . htmlspecialchars($urunAdi) . " (" . $miktar . " " . $bilgi["birim"] . " - %" . $indirim . " indirim): <strong>" . number_format($odenecek, 2, ",", ".") . " TL</strong>";
@@ -203,14 +208,25 @@ $sepetAdet = count($_SESSION["sepet"]);
         "siyah" => "images/siyah-zeytin.jpg",
         "yesil" => "images/yesil-zeytin.jpg",
         "yag"   => "images/natural-yag.jpg",
-        "soguk" => "images/soguk-sikim.jpg"
+        "soguk" => "images/soguk-sikim.jpg",
+         "cizik"   => "images/cizik.jpg",
+        "biberli" => "images/biber.jpg",
+        "ezme"    => "images/ezme.jpg",
+        "sabun"   => "images/sabun.jpg"
     ];
+    $birimEtiketleri = [
+        "kg"      => "1 Kilo Zeytin",
+        "L"       => "1 Litre Zeytinyağı",
+        "kavanoz" => "350 gr Cam Kavanoz",
+        "adet"    => "1 Adet Doğal Sabun"
+    ];
+
     foreach ($urunBilgileri as $kod => $bilgi): ?>
         <div class="product-card">
             <img src="<?php echo $resimler[$kod]; ?>" alt="<?php echo $bilgi['ad']; ?>" class="product-image">
             <div class="product-info">
                 <h2><?php echo $bilgi['ad']; ?></h2>
-                <p>1 <?php echo $bilgi['birim'] == 'kg' ? 'Kilo Zeytin' : 'Litre Zeytinyağı'; ?></p>
+                <p><?php echo $birimEtiketleri[$bilgi['birim']]; ?></p>
                 <p class="product-card__price"><?php echo $bilgi['fiyat']; ?> TL</p>
                 <a href="siparis.php?urun=<?php echo $kod; ?>#satis" class="btn-primary">
                     Seç ve Miktar Gir
@@ -249,7 +265,8 @@ $sepetAdet = count($_SESSION["sepet"]);
         </div>
 
         <div class="form-group">
-            <label for="miktar">Miktar (kg / litre)</label>
+            <label for="miktar" id="miktarLabel">Miktar (kg / litre)</label>
+
             <input type="number" id="miktar" name="miktar" min="0.1" step="0.1" placeholder="Örn: 5" required>
         </div>
 
@@ -333,6 +350,41 @@ $sepetAdet = count($_SESSION["sepet"]);
 function toggleMenu() {
     document.getElementById("navLinks").classList.toggle("active");
 }
+</script>
+<script>
+const urunSelect = document.getElementById("urun");
+const miktarLabel = document.getElementById("miktarLabel");
+const miktarInput = document.getElementById("miktar");
+
+function birimiGuncelle() {
+    const secilen = urunSelect.value;
+
+    if (secilen === "ezme") {
+        miktarLabel.textContent = "Miktar (kavanoz)";
+        miktarInput.min = "1";
+        miktarInput.step = "1";
+        miktarInput.placeholder = "Örn: 2";
+    } else if (secilen === "sabun") {
+        miktarLabel.textContent = "Miktar (adet)";
+        miktarInput.min = "1";
+        miktarInput.step = "1";
+        miktarInput.placeholder = "Örn: 3";
+    } else if (secilen === "yag" || secilen === "soguk") {
+        miktarLabel.textContent = "Miktar (litre)";
+        miktarInput.min = "0.5";
+        miktarInput.step = "0.5";
+        miktarInput.placeholder = "Örn: 5";
+    } else {
+        miktarLabel.textContent = "Miktar (kg)";
+        miktarInput.min = "0.5";
+        miktarInput.step = "0.5";
+        miktarInput.placeholder = "Örn: 5";
+    }
+}
+
+// Ürün değiştiğinde ve sayfa ilk açıldığında (linkle seçili geldiğinde) çalıştır
+urunSelect.addEventListener("change", birimiGuncelle);
+window.addEventListener("DOMContentLoaded", birimiGuncelle);
 </script>
 
 </body>
